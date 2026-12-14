@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #0F6B62;
+  --color-accent-soft: #E6F0EE;
+  --color-zone-low: #2E8B78;
+  --color-zone-int: #D9A441;
+  --color-zone-high: #C4443C;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+
+body {
+  @apply bg-[#FAFAF8] text-neutral-900 font-sans antialiased;
+}
+
+/* long-form text on the explainer */
+.prose-calm p { @apply text-[15.5px] leading-relaxed text-neutral-700; }
+.prose-calm p + p { @apply mt-3; }
+.prose-calm strong { @apply font-semibold text-neutral-900; }

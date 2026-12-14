@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# lib/  (Python default; would hide site/src/lib)
 lib64/
 parts/
 sdist/
@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  (mkdocs default; site/ holds the website here)
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- website (site/) ----
+site/node_modules/
+site/dist/
+site/public/ort/
+.DS_Store
+site/tsconfig.tsbuildinfo
+
+# Python weights of the released model: available upon publication
+# (calm/weights/README.md). They stay on disk for local use but are never
+# committed. The website's calculator files (site/public/model/*.onnx) are.
+calm/weights/*.safetensors
