@@ -10,6 +10,7 @@ import {
   zones2yr,
 } from '../content/results';
 import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from '../content/contact';
+import { PREPRINT_DOI, PREPRINT_URL } from '../content/about';
 
 function Section({ id, kicker, title, children }: {
   id: string; kicker?: string; title: string; children: ReactNode;
@@ -68,6 +69,11 @@ export default function Explainer() {
             Try CALM on your own values
           </a>
         </div>
+        <p className="mt-4 text-sm">
+          <a href={PREPRINT_URL} className="font-medium text-accent underline underline-offset-2">
+            Read the preprint on medRxiv →
+          </a>
+        </p>
         <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6">
           {[
             [msk.n.toLocaleString(), 'patients at MSK (development)'],
@@ -418,7 +424,7 @@ export default function Explainer() {
 
       <Section id="model-card" kicker="Model card" title={`${MODEL_VERSION} at a glance`}>
         <dl className="grid max-w-4xl gap-x-8 gap-y-4 text-sm sm:grid-cols-[180px_1fr]">
-          {[
+          {([
             ['Intended use', 'Research on longitudinal risk in smoldering multiple myeloma: method comparison and hypothesis generation for risk-adapted surveillance.'],
             ['Not intended for', 'Decisions about the diagnosis, monitoring or treatment of an individual patient.'],
             ['Population', 'Adults with IMWG-defined SMM, at least two lab visits and at least 90 days of follow-up after diagnosis.'],
@@ -426,8 +432,9 @@ export default function Explainer() {
             ['Inputs', 'Visit dates and six labs (involved and uninvolved FLC in mg/dL; M-spike, total protein, albumin, hemoglobin in g/dL); optional BMPC % at diagnosis.'],
             ['Outputs', 'Every 3 months from diagnosis: a calibrated risk score, a 2-year progression probability, and a low, intermediate or high zone.'],
             ['Version', MODEL_VERSION],
+            ['Preprint', <a href={PREPRINT_URL} className="text-accent underline underline-offset-2">medRxiv 2026, doi:{PREPRINT_DOI}</a>],
             ['License', "Code and the website's model files under AGPL-3.0; the Python weights will be released on publication."],
-          ].map(([k, v]) => (
+          ] as [string, ReactNode][]).map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="font-semibold text-neutral-900">{k}</dt>
               <dd className="text-neutral-700">{v}</dd>

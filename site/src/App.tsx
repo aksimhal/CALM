@@ -7,6 +7,7 @@ import About from './pages/About';
 import ErrorBoundary from './components/ErrorBoundary';
 import { MODEL_VERSION } from './content/results';
 import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from './content/contact';
+import { PREPRINT_DOI, PREPRINT_TITLE, PREPRINT_URL } from './content/about';
 import { trackPage } from './lib/analytics';
 
 /** Top-of-page research-use notice; set to '' to hide it. */
@@ -104,9 +105,9 @@ export default function App() {
           <div>
             <p className="font-semibold text-neutral-700">Citation and code</p>
             <p className="mt-1">
-              Simhal AK, Firestone RS, et al. Predicting progression in
-              smoldering multiple myeloma: a dynamic AI model that updates risk
-              at every clinical visit. Preprint forthcoming.
+              Simhal AK, Firestone RS, et al.{' '}
+              <a className="underline" href={PREPRINT_URL}>{PREPRINT_TITLE}</a>.
+              medRxiv 2026. doi:{PREPRINT_DOI}
             </p>
             <p className="mt-1">
               Code and weights: <a className="underline" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
