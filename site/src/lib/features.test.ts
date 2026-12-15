@@ -1,6 +1,6 @@
 /**
  * Golden-parity test: the TypeScript feature port must reproduce the Python
- * feature matrices for the synthetic golden patients to 1e-4.
+ * feature matrices for the golden synthetic-patients to 1e-4.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';

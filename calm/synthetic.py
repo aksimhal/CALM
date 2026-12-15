@@ -1,12 +1,12 @@
 """
-The synthetic dataset: simulated patients for trying the code end to end.
+The synthetic dataset: synthetic-patients for trying the code end to end.
 
 Nothing here is fitted to patient data. Every parameter is a hand-set,
-typical value. Each patient gets first-visit labs, a Mayo 20/2/20 group and
+typical value. Each synthetic-patient gets first-visit labs, a Mayo 20/2/20 group and
 a progression time drawn from that group's rough 2-year rate. Labs are then
 drawn about every 3 months. Before progression, the involved free light
 chain, M-spike and total protein climb, and hemoglobin and albumin drift
-down. Some patients who never progress have a smaller rise or a short-lived
+down. Some synthetic-patients who never progress have a smaller rise or a short-lived
 jump. Results on this dataset show that the code runs; they say nothing
 about how CALM performs on real patients.
 

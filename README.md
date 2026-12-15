@@ -33,7 +33,7 @@ calm/                    the Python package
   cli.py                 the `calm` command
   weights/               the released model (Python weights upon publication)
 data/
-  synthetic_dataset.csv  400 simulated patients in the input format
+  synthetic_dataset.csv  400 synthetic-patients in the input format
 tests/                   unit tests: python -m unittest discover tests
 site/                    the CALM website, served with GitHub Pages
 .github/workflows/       builds and publishes the website
@@ -79,7 +79,7 @@ CPU.
    (`calm.*`, `calm_blood.*`), every out-of-fold assessment
    (`out_of_fold_assessments.csv`) and the evaluation (`evaluation.json`).
 
-2. **Score** every patient every 90 days:
+2. **Score** every synthetic-patient every 90 days:
 
    ```bash
    calm score data/synthetic_dataset.csv --model my_model -o assessments.csv
@@ -191,7 +191,7 @@ threads.
 
 ## The synthetic dataset
 
-`data/synthetic_dataset.csv` holds 400 simulated patients, written by
+`data/synthetic_dataset.csv` holds 400 synthetic-patients, written by
 `calm synthetic` (`calm/synthetic.py`). The simulation uses hand-set, typical
 values and is not fitted to any patient data. In progressors, the labs climb
 in the years before progression. Use it to check that the code runs and to
@@ -200,7 +200,7 @@ real patients.
 
 ## The website
 
-`site/` is the CALM website: an explainer, simulated example patients and a
+`site/` is the CALM website: an explainer, example synthetic-patients and a
 calculator that runs CALM in the browser. It is a Vite + React app.
 
 ```bash
@@ -217,9 +217,9 @@ calculation against the Python package. On every push to `main` that touches
 | Path | Contents |
 | --- | --- |
 | `site/src/content/results.ts` | every number quoted on the site (MSK results), from the manuscript |
-| `site/public/model/` | the released model as one ONNX file per model (`calm.onnx`, `calm_blood.onnx`), each averaging the five networks; input scaling and calibration (`config.json`); the feature-test patients (`goldens.json`) |
-| `site/public/examples/patients.json` | simulated example patients, precomputed with CALM, with integrated-gradients heat maps |
-| `site/public/data/cohort_template.csv` | header-only column template for the calculator's cohort mode |
+| `site/public/model/` | the released model as one ONNX file per model (`calm.onnx`, `calm_blood.onnx`), each averaging the five networks; input scaling and calibration (`config.json`); the feature-test synthetic-patients (`goldens.json`) |
+| `site/public/examples/patients.json` | example synthetic-patients, precomputed with CALM, with integrated-gradients heat maps |
+| `site/public/data/cohort_template.csv` | header-only column template for the calculator's cohort mode (hidden on the site for now) |
 
 No patient data are in this repository.
 

@@ -74,12 +74,12 @@ export default function Examples({ id }: { id?: string }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Example patients</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Example synthetic-patients</h1>
       <p className="mt-2 max-w-3xl text-sm text-neutral-600">
-        Each page below is the CALM dashboard for one patient: the risk score
+        Each page below is the CALM dashboard for one synthetic-patient: the risk score
         every 3 months, which labs pushed it up or down, and the labs
-        themselves. <strong className="text-neutral-800">These patients are
-        synthetic.</strong> Their labs were generated to show common courses of
+        themselves. <strong className="text-neutral-800">These are
+        synthetic-patients.</strong> Their labs were generated to show common courses of
         smoldering myeloma and then scored by the real CALM model; their
         outcomes are part of the simulation.
       </p>
@@ -106,7 +106,7 @@ export default function Examples({ id }: { id?: string }) {
           <div>
             <h2 className="text-lg font-semibold">{p.title}</h2>
             <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
-              <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-white">Synthetic patient</span>
+              <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-white">Synthetic-patient</span>
               {p.arm === 'calm' && (
                 <span className="rounded-full bg-neutral-100 px-2 py-0.5">
                   Mayo 20/2/20 at diagnosis: {MAYO_LABEL[p.mayo].toLowerCase()}
@@ -213,7 +213,7 @@ export default function Examples({ id }: { id?: string }) {
             Each column explains the dot above it: red labs pushed that score up,
             blue labs pulled it down. Contributions come from integrated gradients
             and are shown in units of their spread across the MSK cohort, so
-            colors compare across patients.
+            colors compare across synthetic-patients.
           </p>
         </div>
         <div>

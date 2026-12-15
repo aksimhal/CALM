@@ -3,16 +3,19 @@ import { useRoute } from './lib/router';
 import Explainer from './pages/Explainer';
 import Examples from './pages/Examples';
 import Calculator from './pages/Calculator';
+import About from './pages/About';
 import ErrorBoundary from './components/ErrorBoundary';
-import { MANUSCRIPT_VERSION, MODEL_VERSION } from './content/results';
+import { MODEL_VERSION } from './content/results';
+import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from './content/contact';
 
-/** Shown until the site goes public with the preprint. */
-const DRAFT_BANNER = `Draft preview, not public. Numbers follow the ${MANUSCRIPT_VERSION}.`;
+/** Top-of-page notice; set to '' to hide it. */
+const DRAFT_BANNER = 'Not peer reviewed. Still under development. For research use only.';
 
 const NAV = [
   { path: '', label: 'How CALM works' },
-  { path: 'examples', label: 'Example patients' },
+  { path: 'examples', label: 'Example synthetic-patients' },
   { path: 'calculator', label: 'Try CALM' },
+  { path: 'about', label: 'About' },
 ];
 
 export default function App() {
@@ -31,6 +34,9 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
           <a href="#/" className="flex items-baseline gap-2">
             <span className="text-xl font-bold tracking-tight text-accent">CALM</span>
+            <span className="self-center rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
+              Beta
+            </span>
             <span className="hidden text-xs text-neutral-500 sm:inline">
               Cancer AI Longitudinal Modeling
             </span>
@@ -50,10 +56,23 @@ export default function App() {
         </div>
       </header>
 
+      {/* on every page */}
+      <div className="border-b border-accent/15 bg-accent-soft/60">
+        <p className="mx-auto max-w-6xl px-4 py-2 text-xs text-neutral-700 sm:px-6">
+          <span className="font-semibold text-accent">Beta.</span>{' '}
+          This website is still under development. Having issues? Email{' '}
+          {CONTACT_NAME} at{' '}
+          <a className="font-medium text-accent underline" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>.
+        </p>
+      </div>
+
       <main className="flex-1">
         <ErrorBoundary resetKey={route.join('/')}>
           {page === 'examples' ? <Examples id={route[1]} />
-            : page === 'calculator' ? <Calculator tab={route[1]} />
+            : page === 'calculator' ? <Calculator />
+              : page === 'about' ? <About />
               : <Explainer />}
         </ErrorBoundary>
       </main>
@@ -63,8 +82,7 @@ export default function App() {
           <div>
             <p className="font-semibold text-neutral-700">For research use only</p>
             <p className="mt-1">
-              CALM is not a medical device and has not been reviewed by the FDA
-              or any regulator. It must not be used to make decisions about the
+              CALM is not a medical device. It must not be used to make decisions about the
               care of an individual patient. Patients with questions about their
               own risk should talk with their hematologist.
             </p>
@@ -72,9 +90,7 @@ export default function App() {
           <div>
             <p className="font-semibold text-neutral-700">Model</p>
             <p className="mt-1">
-              {MODEL_VERSION}, trained at Memorial Sloan Kettering Cancer
-              Center. Numbers on this site follow the{' '}
-              {MANUSCRIPT_VERSION}.
+              This website currently loads {MODEL_VERSION}, trained at MSKCC.
             </p>
           </div>
           <div>
@@ -85,7 +101,10 @@ export default function App() {
               at every clinical visit. Preprint forthcoming.
             </p>
             <p className="mt-1">
-              Code and weights: <a className="underline" href="https://github.com/aksimhal/CALM">github.com/aksimhal/CALM</a> (AGPL-3.0).
+              Code and weights: <a className="underline" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
+            </p>
+            <p className="mt-1">
+              Questions or issues: <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
         </div>

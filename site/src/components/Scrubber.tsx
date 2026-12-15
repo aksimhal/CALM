@@ -8,7 +8,7 @@ import LabPanels from './LabPanels';
 
 const DPM = 30.44;
 
-/** Step through one patient's follow-up and watch each assessment use only
+/** Step through one synthetic-patient's follow-up and watch each assessment use only
  *  the labs available on that day. */
 export default function Scrubber({ p, cfg }: { p: ExamplePatient; cfg: CalmConfig }) {
   const n = p.python.length;

@@ -193,7 +193,7 @@ export default function PatientMode() {
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Patient</h2>
             <a href="#/examples" className="text-xs text-accent underline underline-offset-2">
-              Start from an example patient
+              Start from an example synthetic-patient
             </a>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -357,7 +357,7 @@ export default function PatientMode() {
               <LabPanels days={series.days} values={series.values} xMax={xMax} />
             </div>
             <p className="text-[11px] text-neutral-500">
-              The lab-contribution heat map is shown for example patients only:
+              The lab-contribution heat map is shown for example synthetic-patients only:
               it needs model gradients, which this in-browser version of CALM
               does not compute.
             </p>
@@ -365,7 +365,7 @@ export default function PatientMode() {
         ) : (
           <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-white px-6 text-center text-sm text-neutral-500">
             Enter a diagnosis date and at least two visits, then score.
-            Or start from an example patient and change their labs.
+            Or start from an example synthetic-patient and change their labs.
           </div>
         )}
       </section>

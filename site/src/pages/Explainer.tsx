@@ -9,6 +9,7 @@ import {
   MANUSCRIPT_VERSION, MODEL_VERSION, missedVisits, reducedMonitoring as RM,
   zones2yr,
 } from '../content/results';
+import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from '../content/contact';
 
 function Section({ id, kicker, title, children }: {
   id: string; kicker?: string; title: string; children: ReactNode;
@@ -60,7 +61,7 @@ export default function Explainer() {
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="#/examples" className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white">
-            See example patients
+            See example synthetic-patients
           </a>
           <a href="#/calculator" className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold">
             Try CALM on your own values
@@ -123,12 +124,12 @@ export default function Explainer() {
           </p>
           <p>
             At every assessment, CALM looks at each lab in four ways. For the
-            patient below, here is involved FLC as CALM sees it:
+            synthetic-patient below, here is involved FLC as CALM sees it:
           </p>
         </div>
         {riser && <div className="mt-4"><FourViews p={riser} /></div>}
         <p className="mt-3 max-w-3xl text-xs text-neutral-500">
-          Synthetic patient. The same four views are computed for every lab and
+          Synthetic-patient. The same four views are computed for every lab and
           for the FLC ratio. Missing values carry the last measurement forward.
         </p>
       </Section>
@@ -144,7 +145,7 @@ export default function Explainer() {
             clinician would have seen in real time.
           </p>
           <p>
-            Press play to watch one patient's follow-up unfold. Each dot uses
+            Press play to watch one synthetic-patient's follow-up unfold. Each dot uses
             only the labs to its left.
           </p>
         </div>
@@ -294,6 +295,33 @@ export default function Explainer() {
         </ul>
       </Section>
 
+      <Section id="your-data" kicker="Your data" title="Train CALM on your data for the best results">
+        <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-neutral-700">
+          <p>
+            CALM is a novel AI model, and it is best suited to being trained
+            on your own data. Lab assays, visit schedules and patient
+            populations differ between centers. A model trained on your own
+            cohort learns them.
+          </p>
+          <p>
+            The code to train, calibrate and evaluate CALM is open source, with
+            a synthetic dataset to try it on before you use your own.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={CODE_URL} className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white">
+            Get the training code
+          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold">
+            Email {CONTACT_NAME}
+          </a>
+        </div>
+        <p className="mt-3 text-sm text-neutral-600">
+          Need help? Email {CONTACT_NAME} at{' '}
+          <a className="font-medium text-accent underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </Section>
+
       <Section id="technical" kicker="For ML readers" title="Under the hood">
         <div className="grid gap-x-10 gap-y-6 text-sm leading-relaxed text-neutral-700 md:grid-cols-2">
           <div>
@@ -369,8 +397,7 @@ export default function Explainer() {
               (Antolini) compares, at each progression, the progressing patient's
               score at the last 3-month assessment against all patients still at
               risk at that assessment. 95% CIs and paired differences from 500
-              patient-level bootstrap resamples. The cohort mode on this site
-              uses the same definitions.
+              patient-level bootstrap resamples.
             </p>
           </div>
           <div className="md:col-span-2">

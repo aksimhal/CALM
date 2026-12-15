@@ -104,7 +104,7 @@ def cmd_synthetic(args):
     from calm.synthetic import generate
     df = generate(args.patients, args.seed)
     df.to_csv(args.output, index=False)
-    print(f'{df["patient_id"].nunique()} patients, {len(df)} visits -> {args.output}')
+    print(f'{df["patient_id"].nunique()} synthetic-patients, {len(df)} visits -> {args.output}')
 
 
 def main(argv=None):
@@ -132,7 +132,8 @@ def main(argv=None):
 
     p = sub.add_parser('synthetic', help='write the synthetic dataset')
     p.add_argument('-o', '--output', default='synthetic_dataset.csv')
-    p.add_argument('--patients', type=int, default=400)
+    p.add_argument('--patients', type=int, default=400,
+                   help='number of synthetic-patients (default 400)')
     p.add_argument('--seed', type=int, default=42)
     p.set_defaults(fn=cmd_synthetic)
 

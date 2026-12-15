@@ -89,7 +89,7 @@ class ModelFiles(unittest.TestCase):
 @unittest.skipUnless(released_weights_available(),
                      'released weights are available upon publication')
 class ReleasedModel(unittest.TestCase):
-    """Scores of the released model on synthetic patients, day 450."""
+    """Scores of the released model on synthetic-patients, day 450."""
 
     EXPECTED = {
         'SYN-0001': ('calm', -3.592887544631958, 'Low', 0.027249970769688898),
