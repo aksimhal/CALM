@@ -6,7 +6,7 @@ import { loadConfig, type CalmConfig } from '../lib/model';
 import { ZONE_COLOR } from '../lib/colors';
 import {
   architecture as A, cohorts, comparators, deEscalation, discrimination,
-  MANUSCRIPT_VERSION, MODEL_VERSION, missedVisits, reducedMonitoring as RM,
+  MODEL_VERSION, missedVisits, reducedMonitoring as RM,
   zones2yr,
 } from '../content/results';
 import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from '../content/contact';
@@ -422,8 +422,8 @@ export default function Explainer() {
             ['Development data', `${msk.n} patients at Memorial Sloan Kettering, diagnosed ${msk.diagnosed} (median age ${msk.medianAge}; ${msk.progressed} progressed over a median ${msk.medianFollowupY} years).`],
             ['Inputs', 'Visit dates and six labs (involved and uninvolved FLC in mg/dL; M-spike, total protein, albumin, hemoglobin in g/dL); optional BMPC % at diagnosis.'],
             ['Outputs', 'Every 3 months from diagnosis: a calibrated risk score, a 2-year progression probability, and a low, intermediate or high zone.'],
-            ['Version', `${MODEL_VERSION}; site numbers from the ${MANUSCRIPT_VERSION}.`],
-            ['License', 'Code and weights under AGPL-3.0.'],
+            ['Version', MODEL_VERSION],
+            ['License', "Code and the website's model files under AGPL-3.0; the Python weights will be released on publication."],
           ].map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="font-semibold text-neutral-900">{k}</dt>

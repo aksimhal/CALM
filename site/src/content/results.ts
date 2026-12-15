@@ -5,7 +5,6 @@
  * When the manuscript changes, change it here and nowhere else. Tag the site
  * version that matches each public manuscript version (preprint v1, ...).
  */
-export const MANUSCRIPT_VERSION = 'manuscript draft, 11/28/2026';
 export const MODEL_VERSION = 'CALM v1.0.0';
 
 export const cohorts = {
