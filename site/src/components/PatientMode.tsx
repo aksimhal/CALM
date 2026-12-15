@@ -13,6 +13,7 @@ import DateOrderChoice from './DateOrderChoice';
 import {
   DAY_MS, needsOrder, parseDate, scanDates, toISO, type DateOrder,
 } from '../lib/dates';
+import { trackEvent } from '../lib/analytics';
 
 /** `date` is always YYYY-MM-DD (from the date picker, or converted on paste)
  *  or empty. */
@@ -99,6 +100,7 @@ export default function PatientMode() {
       return { ...r, date: '' };
     }));
     setSource(null); setResults(null); setPendingPaste(null);
+    trackEvent('calculator: pasted visits');
     setError(bad.length
       ? `${bad.length} pasted date${bad.length > 1 ? 's' : ''} could not be read ` +
         `(for example "${bad[0]}"). Fill ${bad.length > 1 ? 'them' : 'it'} in ` +
@@ -163,6 +165,10 @@ export default function PatientMode() {
     setError(null);
     try {
       setResults(await scoreTrajectory(series, bmValue));
+      // which kind of input, never the values themselves
+      trackEvent(source
+        ? 'calculator: scored an unedited example synthetic-patient'
+        : 'calculator: scored entered or edited values');
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {

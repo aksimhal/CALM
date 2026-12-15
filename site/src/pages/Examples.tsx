@@ -6,6 +6,7 @@ import { ARM_LABEL, loadConfig, type CalmConfig } from '../lib/model';
 import { MAYO_LABEL } from '../lib/labs';
 import { ZONE_COLOR } from '../lib/colors';
 import { go } from '../lib/router';
+import { trackEvent } from '../lib/analytics';
 import type { Marker } from '../lib/features';
 
 const DPM = 30.44;
@@ -70,7 +71,10 @@ export default function Examples({ id }: { id?: string }) {
       .sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3)
     : [];
 
-  const openInCalculator = () => { handoff.set(p); go('calculator'); };
+  const openInCalculator = () => {
+    trackEvent('examples: opened a synthetic-patient in the calculator');
+    handoff.set(p); go('calculator');
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">

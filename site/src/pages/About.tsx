@@ -17,6 +17,13 @@ export default function About() {
         ))}
       </ol>
       <p className="mt-4 text-xs text-neutral-500">*Equal contributions.</p>
+
+      <h2 className="mt-8 text-lg font-semibold">Privacy</h2>
+      <p className="mt-2 text-sm text-neutral-600">
+        This site counts visits with GoatCounter, which uses no cookies and
+        collects no personal information. Values entered in the calculator
+        never leave your browser.
+      </p>
     </div>
   );
 }

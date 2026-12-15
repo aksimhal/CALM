@@ -7,6 +7,7 @@ import About from './pages/About';
 import ErrorBoundary from './components/ErrorBoundary';
 import { MODEL_VERSION } from './content/results';
 import { CODE_URL, CONTACT_EMAIL, CONTACT_NAME } from './content/contact';
+import { trackPage } from './lib/analytics';
 
 /** Top-of-page notice; set to '' to hide it. */
 const DRAFT_BANNER = 'Not peer reviewed. Still under development. For research use only.';
@@ -22,6 +23,9 @@ export default function App() {
   const route = useRoute();
   const page = route[0] ?? '';
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  // one page view per section; the address includes the #/ part
+  const routeKey = route.join('/');
+  useEffect(() => { trackPage(); }, [routeKey]);
 
   return (
     <div className="flex min-h-screen flex-col">

@@ -3,6 +3,7 @@ import type { ExamplePatient } from '../lib/examples';
 import type { Marker } from '../lib/features';
 import type { CalmConfig } from '../lib/model';
 import { ZONE_COLOR } from '../lib/colors';
+import { trackEvent } from '../lib/analytics';
 import RiskChart from './RiskChart';
 import LabPanels from './LabPanels';
 
@@ -41,7 +42,10 @@ export default function Scrubber({ p, cfg }: { p: ExamplePatient; cfg: CalmConfi
   return (
     <div className="rounded-xl border border-neutral-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-3">
-        <button onClick={() => { if (i >= n - 1) setI(0); setPlaying(v => !v); }}
+        <button onClick={() => {
+          if (!playing) trackEvent('how CALM works: pressed play');
+          if (i >= n - 1) setI(0); setPlaying(v => !v);
+        }}
           className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white"
           aria-label={playing ? 'Pause' : 'Play through follow-up'}>
           {playing ? 'Pause' : i >= n - 1 ? 'Replay' : 'Play'}

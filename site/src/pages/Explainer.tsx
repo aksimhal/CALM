@@ -406,8 +406,8 @@ export default function Explainer() {
               The model is exported to one ONNX file per arm and run in the
               browser with onnxruntime-web; it matches PyTorch to better than 10
               <sup>−6</sup>, and the browser's feature code is tested against the
-              Python feature code. The calculator downloads the model once and
-              sends nothing back.
+              Python feature code. The calculator downloads the model once, and
+              the values you enter never leave your browser.
             </p>
           </div>
         </div>
