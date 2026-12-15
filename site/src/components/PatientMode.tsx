@@ -248,17 +248,21 @@ export default function PatientMode() {
               </div>
             </div>
           )}
+          <p className="mb-2 text-[11px] text-neutral-500 sm:hidden">
+            Swipe the table sideways to see all six labs.
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="text-left text-neutral-500">
-                  <th className="pb-1 pr-1.5 font-medium">Date</th>
+                  {/* on phones the date column stays put while the labs scroll */}
+                  <th className="pb-1 pr-1.5 font-medium max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-white">Date</th>
                   {LAB_ORDER.map(m => (
                     <th key={m} className="pb-1 pr-1 align-top font-medium">
                       <div className="text-[11px] leading-tight">{LAB_LABEL[m]}</div>
                       <select value={units[m]} aria-label={`${LAB_LABEL[m]} units`}
                         onChange={e => { setUnits(u => ({ ...u, [m]: Number(e.target.value) })); setSource(null); }}
-                        className="mt-0.5 rounded border border-neutral-200 text-[10px] font-normal text-neutral-600">
+                        className="mt-0.5 rounded border border-neutral-200 text-[11px] font-normal text-neutral-600 max-sm:py-1">
                         {UNIT_OPTIONS[m].map((u, i) =>
                           <option key={u.label} value={i}>{u.label}</option>)}
                       </select>
@@ -270,23 +274,23 @@ export default function PatientMode() {
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={i}>
-                    <td className="py-0.5 pr-1.5">
+                    <td className="py-0.5 pr-1.5 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-white">
                       <input type="date" value={r.date} aria-label={`Visit ${i + 1} date`}
                         onChange={e => setCell(i, 'date', e.target.value)}
-                        className="w-28 rounded border border-neutral-200 px-1 py-0.5" />
+                        className="w-28 rounded border border-neutral-200 px-1 py-0.5 max-sm:w-32" />
                     </td>
                     {LAB_ORDER.map(m => (
                       <td key={m} className="py-0.5 pr-1">
                         <input value={r.vals[m]} inputMode="decimal"
                           aria-label={`Visit ${i + 1} ${LAB_LABEL[m]}`}
                           onChange={e => setCell(i, m, e.target.value)}
-                          className="w-14 rounded border border-neutral-200 px-1 py-0.5 tabular-nums" />
+                          className="w-14 rounded border border-neutral-200 px-1 py-0.5 tabular-nums max-sm:w-[4.25rem] max-sm:py-1.5" />
                       </td>
                     ))}
                     <td>
                       <button aria-label={`Remove visit ${i + 1}`}
                         onClick={() => { setRows(rs => rs.filter((_, j) => j !== i)); setSource(null); }}
-                        className="px-1 text-neutral-400 hover:text-red-600">×</button>
+                        className="px-1 text-neutral-400 hover:text-red-600 max-sm:px-3 max-sm:py-2 max-sm:text-base">×</button>
                     </td>
                   </tr>
                 ))}
@@ -295,15 +299,15 @@ export default function PatientMode() {
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
             <button onClick={() => setRows(rs => [...rs, emptyRow()])}
-              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50">
+              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
               + Add visit
             </button>
             <button onClick={() => { setRows([emptyRow(), emptyRow(), emptyRow()]); setResults(null); setSource(null); }}
-              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50">
+              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
               Clear
             </button>
             <button onClick={run} disabled={busy}
-              className="ml-auto rounded bg-accent px-4 py-1 text-xs font-semibold text-white disabled:opacity-50">
+              className="ml-auto rounded bg-accent px-4 py-1 text-xs font-semibold text-white disabled:opacity-50 max-sm:py-2 max-sm:text-sm">
               {busy ? 'Scoring…' : 'Score patient'}
             </button>
           </div>
@@ -369,7 +373,7 @@ export default function PatientMode() {
             </p>
           </>
         ) : (
-          <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-white px-6 text-center text-sm text-neutral-500">
+          <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-white px-6 text-center text-sm text-neutral-500 sm:h-64">
             Enter a diagnosis date and at least two visits, then score.
             Or start from an example synthetic-patient and change their labs.
           </div>

@@ -46,13 +46,13 @@ export default function Scrubber({ p, cfg }: { p: ExamplePatient; cfg: CalmConfi
           if (!playing) trackEvent('how CALM works: pressed play');
           if (i >= n - 1) setI(0); setPlaying(v => !v);
         }}
-          className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white"
+          className="min-w-16 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white sm:px-3 sm:py-1.5 sm:text-xs"
           aria-label={playing ? 'Pause' : 'Play through follow-up'}>
           {playing ? 'Pause' : i >= n - 1 ? 'Replay' : 'Play'}
         </button>
         <input type="range" min={0} max={n - 1} value={i}
           onChange={e => { setPlaying(false); setI(Number(e.target.value)); }}
-          aria-label="Assessment" className="min-w-40 flex-1 accent-[#0F6B62]" />
+          aria-label="Assessment" className="h-9 min-w-40 flex-1 accent-[#0F6B62] sm:h-auto" />
         <p className="w-full text-sm sm:w-auto">
           Month <strong>{Math.round(m)}</strong>: CALM has seen{' '}
           <strong>{seen}</strong> visits →{' '}

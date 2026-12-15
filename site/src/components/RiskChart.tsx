@@ -21,6 +21,12 @@ interface Props {
 
 const ROW_H = 17;
 
+/** Heat-map row labels on phone-width charts, so the plot gets the room. */
+const SHORT_ROW: Record<string, string> = {
+  'Involved FLC': 'Inv. FLC', 'Uninvolved FLC': 'Uninv. FLC',
+  'Total protein': 'Total prot.', 'Hemoglobin': 'Hgb',
+};
+
 export function niceTicks(max: number, target = 8): number[] {
   const steps = [3, 6, 12, 24];
   const step = steps.find(s => max / s <= target) ?? 24;
@@ -36,7 +42,8 @@ export default function RiskChart({
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
 
-  const ml = heat ? 104 : 52, mr = 46, mt = 10;
+  const narrow = width < 480;
+  const ml = heat ? (narrow ? 76 : 104) : 52, mr = 46, mt = 10;
   const heatTop = mt + trajHeight + 14;
   const heatH = heat ? heat.rows.length * ROW_H : 0;
   const axisY = heat ? heatTop + heatH : mt + trajHeight;
@@ -102,7 +109,7 @@ export default function RiskChart({
               fill="#444">{v.toFixed(1).replace('-', '−')}</text>
           </g>
         ))}
-        <text transform={`translate(${heat ? 62 : 13},${mt + trajHeight / 2}) rotate(-90)`}
+        <text transform={`translate(${heat ? ml - 42 : 13},${mt + trajHeight / 2}) rotate(-90)`}
           fontSize={11.5} textAnchor="middle" fill="#333">
           Calibrated risk score
         </text>
@@ -138,7 +145,7 @@ export default function RiskChart({
         {heat && heat.rows.map((r, ri) => (
           <g key={r}>
             <text x={ml - 8} y={heatTop + ri * ROW_H + ROW_H / 2 + 4}
-              fontSize={11} textAnchor="end" fill="#333">{r}</text>
+              fontSize={11} textAnchor="end" fill="#333">{narrow ? SHORT_ROW[r] ?? r : r}</text>
             {heat.values.map((vals, i) => (
               <rect key={i} x={x(edges[i][0])} y={heatTop + ri * ROW_H}
                 width={Math.max(0.5, x(edges[i][1]) - x(edges[i][0]) + 0.4)}

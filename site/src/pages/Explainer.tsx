@@ -52,12 +52,13 @@ export default function Explainer() {
           Smoldering multiple myeloma
         </p>
         <h1 className="mt-2 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-          A risk estimate that updates at every visit
+          CALM: Cancer AI Longitudinal Modeling
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600">
-          CALM reads the serial laboratory tests patients with smoldering
-          myeloma already have during surveillance and updates their risk of progression to
-          multiple myeloma every 3 months.
+          CALM is an AI tool that estimates the risk that smoldering multiple
+          myeloma will progress to multiple myeloma, and updates that estimate
+          every 3 months from the serial laboratory tests patients already have
+          during surveillance.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="#/examples" className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white">
@@ -81,23 +82,25 @@ export default function Explainer() {
         </dl>
       </section>
 
-      <Section id="why" kicker="The gap" title="Surveillance produces a long lab history. Risk models use a sliver of it.">
+      <Section id="why" kicker="Background" title="Why CALM">
         <div className="prose-calm max-w-3xl">
           <p>
-            The Mayo 20/2/20 model scores a patient once, from the M-spike, FLC
-            ratio and bone marrow plasma cells at diagnosis. The label it gives
-            never changes, even when the labs do. PANGEA 2.0 does update, but it
-            reduces the history to each patient's current values plus a few
-            prespecified changes.
+            Multiple myeloma can be detected before it causes symptoms, in
+            precursor stages called monoclonal gammopathy of undetermined
+            significance (MGUS) and smoldering multiple myeloma (SMM). About
+            30-35% of patients with SMM progress to multiple myeloma within five
+            years, but many never do. Knowing who is at highest risk, and when,
+            matters: high-risk patients may benefit from early treatment, while
+            low-risk patients could be monitored with fewer visits.
           </p>
           <p>
-            Meanwhile, patients in surveillance have labs drawn several times a
-            year. At MSK, patients had a median of <strong>{msk.medianVisits} lab
-            visits</strong> ({msk.visitsPerYear} per year) over a median follow-up
-            of {msk.medianFollowupY} years. CALM is built to use all of them: it
-            reads the whole sequence, so it can see a lab that is creeping up,
-            one that spiked and came back down, or one that has stayed flat for
-            years.
+            Patients in surveillance have labs drawn several times a year (at
+            MSK, a median of {msk.medianVisits} visits over {msk.medianFollowupY}{' '}
+            years). Yet the most widely used model, Mayo 20/2/20, scores a patient
+            once, at diagnosis. PANGEA 2.0 updates over time but reduces the
+            history to current values and a few prespecified changes. That is
+            what motivates CALM: a risk estimate that reads the whole lab history
+            and updates as new results arrive.
           </p>
         </div>
       </Section>

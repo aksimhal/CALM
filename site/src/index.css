@@ -15,6 +15,22 @@ body {
   @apply bg-[#FAFAF8] text-neutral-900 font-sans antialiased;
 }
 
+/* Phones. These rules are outside Tailwind's layers, so they win over its
+   text-size utilities. iPhone Safari zooms the whole page when a form field
+   under 16px gets focus, and gives date fields a minimum width that can push
+   them out of their box. */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px; }
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    min-height: 2.25rem;
+    background-color: white;
+  }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+}
+
 /* long-form text on the explainer */
 .prose-calm p { @apply text-[15.5px] leading-relaxed text-neutral-700; }
 .prose-calm p + p { @apply mt-3; }

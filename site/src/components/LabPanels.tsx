@@ -52,14 +52,14 @@ function Panel({ marker, months, vals, xMax, eventMonths, cursorMonths,
         {[0, ymax / 2, ymax].map(v => (
           <g key={v}>
             <line x1={ml - 3} x2={ml} y1={y(v)} y2={y(v)} stroke="#333" />
-            <text x={ml - 5} y={y(v) + 3.5} fontSize={10} textAnchor="end"
+            <text x={ml - 5} y={y(v) + 3.5} fontSize={11} textAnchor="end"
               fill="#555">{+v.toPrecision(3)}</text>
           </g>
         ))}
         <line x1={ml} x2={ml} y1={mt} y2={mt + ph} stroke="#333" />
         <line x1={ml} x2={ml + pw} y1={mt + ph} y2={mt + ph} stroke="#333" />
         {ticks.map(v => (
-          <text key={v} x={x(v)} y={H - 6} fontSize={10} textAnchor="middle"
+          <text key={v} x={x(v)} y={H - 6} fontSize={11} textAnchor="middle"
             fill="#555">{v}</text>
         ))}
         {cursorMonths != null && (

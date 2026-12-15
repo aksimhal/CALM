@@ -155,11 +155,11 @@ export default function Examples({ id }: { id?: string }) {
                   <button aria-label="Previous assessment"
                     disabled={sel === 0}
                     onClick={() => setSel(Math.max(0, (sel ?? 0) - 1))}
-                    className="rounded border border-neutral-300 bg-white px-2 text-xs disabled:opacity-40">‹</button>
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-300 bg-white text-lg leading-none hover:bg-neutral-50 disabled:opacity-40 sm:h-7 sm:w-7 sm:text-base">‹</button>
                   <button aria-label="Next assessment"
                     disabled={sel === p.python.length - 1}
                     onClick={() => setSel(Math.min(p.python.length - 1, (sel ?? 0) + 1))}
-                    className="rounded border border-neutral-300 bg-white px-2 text-xs disabled:opacity-40">›</button>
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-300 bg-white text-lg leading-none hover:bg-neutral-50 disabled:opacity-40 sm:h-7 sm:w-7 sm:text-base">›</button>
                 </div>
               </div>
               <p className="mt-2 text-2xl font-bold" style={{ color: ZONE_COLOR[l.zone] }}>
