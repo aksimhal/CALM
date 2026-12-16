@@ -43,8 +43,8 @@ function Panel({ marker, months, vals, xMax, eventMonths, cursorMonths,
   const ticks = niceTicks(xMax, 4);
   return (
     <div ref={ref} className="min-w-0">
-      <p className="text-xs font-semibold text-neutral-700">
-        {LAB_LABEL[marker]} <span className="font-normal text-neutral-500">
+      <p className="text-[13px] font-bold text-ink">
+        {LAB_LABEL[marker]} <span className="font-normal text-muted">
           ({MODEL_UNIT[marker]})</span>
       </p>
       <svg width={W} height={H} role="img"

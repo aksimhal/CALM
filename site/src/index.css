@@ -1,18 +1,26 @@
 @import "tailwindcss";
 
+/* Hybrid look: the type and colors of aksimhal.github.io (Newsreader headings,
+   Lato text, blue links, warm-gray bands) with large serif headlines and
+   full-width figure bands. */
 @theme {
-  --color-accent: #0F6B62;
-  --color-accent-soft: #E6F0EE;
+  --color-accent: #1A66C9;      /* link blue, also used for buttons */
+  --color-accent-soft: #EAF1FB;
+  --color-ink: #1B1B1B;         /* body text */
+  --color-muted: #666A70;       /* secondary text, nav */
+  --color-band: #F4F4F2;        /* gray bands and panels */
+  --color-rule: #E5E5E2;        /* hairlines */
   --color-zone-low: #2E8B78;
   --color-zone-int: #D9A441;
   --color-zone-high: #C4443C;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: 'Lato', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
 :root { color-scheme: light; }
 
 body {
-  @apply bg-[#FAFAF8] text-neutral-900 font-sans antialiased;
+  @apply bg-white text-ink font-sans antialiased;
 }
 
 /* Phones. These rules are outside Tailwind's layers, so they win over its
@@ -32,6 +40,6 @@ body {
 }
 
 /* long-form text on the explainer */
-.prose-calm p { @apply text-[15.5px] leading-relaxed text-neutral-700; }
-.prose-calm p + p { @apply mt-3; }
-.prose-calm strong { @apply font-semibold text-neutral-900; }
+.prose-calm p { @apply text-[17px] leading-[1.65] text-ink; }
+.prose-calm p + p { @apply mt-4; }
+.prose-calm strong { @apply font-bold; }

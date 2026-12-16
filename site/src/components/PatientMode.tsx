@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { MARKERS, type Marker, type VisitSeries } from '../lib/features';
 import {
-  ARM_LABEL, armFor, loadConfig, mayoOf, scoreTrajectory, type CalmConfig,
+  ARM_LABEL, armFor, attributeTrajectory, loadConfig, mayoOf, scoreTrajectory,
+  type CalmConfig,
   type LandmarkResult,
 } from '../lib/model';
 import { LAB_LABEL, LAB_ORDER, MAYO_LABEL, UNIT_OPTIONS } from '../lib/labs';
 import { handoff, type ExamplePatient } from '../lib/examples';
 import { ZONE_COLOR } from '../lib/colors';
-import RiskChart from './RiskChart';
+import RiskChart, { HeatLegend } from './RiskChart';
+import Contributions from './Contributions';
 import LabPanels from './LabPanels';
 import DateOrderChoice from './DateOrderChoice';
 import {
@@ -32,6 +34,12 @@ export default function PatientMode() {
   const [units, setUnits] = useState<Record<Marker, number>>(
     Object.fromEntries(MARKERS.map(m => [m, 0])) as Record<Marker, number>);
   const [results, setResults] = useState<LandmarkResult[] | null>(null);
+  // lab contributions and the inspected assessment, each tied to the results
+  // they belong to, so a new score never shows a stale column or index
+  const [attr, setAttr] =
+    useState<{ res: LandmarkResult[]; values: number[][] | null } | null>(null);
+  const [pick, setPick] = useState<{ res: LandmarkResult[]; i: number } | null>(null);
+  const runId = useRef(0);
   const [source, setSource] = useState<ExamplePatient | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -163,12 +171,20 @@ export default function PatientMode() {
     }
     setBusy(true);
     setError(null);
+    const id = ++runId.current;
     try {
-      setResults(await scoreTrajectory(series, bmValue));
+      const res = await scoreTrajectory(series, bmValue);
+      setResults(res);
       // which kind of input, never the values themselves
       trackEvent(source
         ? 'calculator: scored an unedited example synthetic-patient'
         : 'calculator: scored entered or edited values');
+      // lab contributions: after the scores are on screen, so scoring stays
+      // as fast as before (the attribution file loads on first use)
+      attributeTrajectory(series, bmValue, res,
+        { cancelled: () => runId.current !== id })
+        .then(values => setAttr({ res, values }))
+        .catch(() => { if (runId.current === id) setAttr({ res, values: null }); });
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -180,11 +196,15 @@ export default function PatientMode() {
   const mayo = series ? mayoOf(series, bmValue) : null;
   const last = results?.at(-1);
   const staleDays = series && last ? last.day - last.lastLabDay : 0;
-  const parity = useMemo(() => {
-    if (!results || !source || source.python.length !== results.length) return null;
-    return Math.max(...results.map((r, i) =>
-      Math.abs(r.calibrated - source.python[i].cal)));
-  }, [results, source]);
+
+  const heatValues = results && attr?.res === results ? attr.values : null;
+  const heat = cfg && heatValues
+    ? { rows: cfg.heat_rows.map(([r]) => r), values: heatValues } : undefined;
+  const attrPending = !!results && attr?.res !== results;
+  const attrFailed = !!results && attr?.res === results && attr.values === null;
+  const sel = results ? (pick?.res === results ? pick.i : results.length - 1) : null;
+  const setSel = (i: number) => { if (results) setPick({ res: results, i }); };
+  const selRes = results && sel !== null ? results[sel] : null;
 
   const xMax = series && results?.length
     ? Math.ceil((Math.max(series.days.at(-1)!, last!.day) / 30.44 + 2) / 12) * 12
@@ -195,28 +215,28 @@ export default function PatientMode() {
     // six labs) to fit without sideways scrolling; the results take the rest.
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,52%)_minmax(0,1fr)]">
       <section className="min-w-0 space-y-4">
-        <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4">
+        <div className="space-y-3 bg-band p-4 sm:p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Patient</h2>
-            <a href="#/examples" className="text-xs text-accent underline underline-offset-2">
+            <h2 className="font-serif text-[22px] font-medium">Patient</h2>
+            <a href="#/examples" className="text-[13.5px] text-accent hover:underline">
               Start from an example synthetic-patient
             </a>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <label className="min-w-40 flex-1 text-xs text-neutral-600">
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="min-w-40 flex-1 text-[13px] text-muted">
               SMM diagnosis date
               <input type="date" value={dxDate}
                 onChange={e => { setDxDate(e.target.value); setSource(null); }}
-                className="mt-1 w-full rounded border border-neutral-300 px-2 py-1 text-sm" />
+                className="mt-1 w-full rounded-[3px] border border-[#CFCFCB] bg-white px-2 py-1.5 text-[15px] text-ink" />
             </label>
-            <label className="w-44 text-xs text-neutral-600">
-              Bone marrow plasma cells, % <span className="text-neutral-400">(optional)</span>
+            <label className="w-56 text-[13px] text-muted">
+              Bone marrow plasma cells, % <span className="text-muted/70">(optional)</span>
               <input type="number" value={bmpc} placeholder="blank = blood only"
                 onChange={e => { setBmpc(e.target.value); setSource(null); }}
-                className="mt-1 w-full rounded border border-neutral-300 px-2 py-1 text-sm" />
+                className="mt-1 w-full rounded-[3px] border border-[#CFCFCB] bg-white px-2 py-1.5 text-[15px] text-ink" />
             </label>
           </div>
-          <p className="text-[11px] text-neutral-500">
+          <p className="text-[12.5px] text-muted">
             Model: <strong>{ARM_LABEL[arm]}</strong>
             {arm === 'calm' ? ' (uses the baseline marrow result)'
               : ' (no marrow result: the blood-only model)'}
@@ -225,15 +245,15 @@ export default function PatientMode() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-neutral-200 bg-white p-4" onPaste={handlePaste}>
+        <div className="bg-band p-4 sm:p-5" onPaste={handlePaste}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">Visits</h2>
-            <span className="text-[11px] text-neutral-500">
+            <h2 className="font-serif text-[22px] font-medium">Visits</h2>
+            <span className="text-[12.5px] text-muted">
               Paste rows from a spreadsheet: date, then the six labs in this order
             </span>
           </div>
           {pendingPaste && (
-            <div className="mb-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+            <div className="mb-3 border-l-2 border-[#C9813F] bg-[#FDF4EC] p-3 text-[13px] text-[#6B3410]">
               <p>
                 Pasted dates such as <strong>{pendingPaste.example}</strong> can
                 be read two ways. Which order do they use?
@@ -242,27 +262,27 @@ export default function PatientMode() {
                 <DateOrderChoice example={pendingPaste.example} value={null}
                   onChange={o => applyPaste(pendingPaste.rows, o)} />
                 <button type="button" onClick={() => setPendingPaste(null)}
-                  className="px-1 text-neutral-600 underline underline-offset-2">
+                  className="px-1 text-accent hover:underline">
                   Cancel paste
                 </button>
               </div>
             </div>
           )}
-          <p className="mb-2 text-[11px] text-neutral-500 sm:hidden">
+          <p className="mb-2 text-[12.5px] text-muted sm:hidden">
             Swipe the table sideways to see all six labs.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-neutral-500">
+                <tr className="text-left text-muted">
                   {/* on phones the date column stays put while the labs scroll */}
-                  <th className="pb-1 pr-1.5 font-medium max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-white">Date</th>
+                  <th className="pb-1.5 pr-1.5 align-bottom font-medium max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-band">Date</th>
                   {LAB_ORDER.map(m => (
-                    <th key={m} className="pb-1 pr-1 align-top font-medium">
+                    <th key={m} className="pb-1 pr-1 align-bottom font-medium">
                       <div className="text-[11px] leading-tight">{LAB_LABEL[m]}</div>
                       <select value={units[m]} aria-label={`${LAB_LABEL[m]} units`}
                         onChange={e => { setUnits(u => ({ ...u, [m]: Number(e.target.value) })); setSource(null); }}
-                        className="mt-0.5 rounded border border-neutral-200 text-[11px] font-normal text-neutral-600 max-sm:py-1">
+                        className="mt-0.5 rounded-[3px] border border-[#D6D6D2] bg-white text-[11px] font-normal text-muted max-sm:py-1">
                         {UNIT_OPTIONS[m].map((u, i) =>
                           <option key={u.label} value={i}>{u.label}</option>)}
                       </select>
@@ -274,106 +294,130 @@ export default function PatientMode() {
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={i}>
-                    <td className="py-0.5 pr-1.5 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-white">
+                    <td className="py-0.5 pr-1.5 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-band">
                       <input type="date" value={r.date} aria-label={`Visit ${i + 1} date`}
                         onChange={e => setCell(i, 'date', e.target.value)}
-                        className="w-28 rounded border border-neutral-200 px-1 py-0.5 max-sm:w-32" />
+                        className="w-28 rounded-[3px] border border-[#D6D6D2] bg-white px-1 py-0.5 max-sm:w-32" />
                     </td>
                     {LAB_ORDER.map(m => (
                       <td key={m} className="py-0.5 pr-1">
                         <input value={r.vals[m]} inputMode="decimal"
                           aria-label={`Visit ${i + 1} ${LAB_LABEL[m]}`}
                           onChange={e => setCell(i, m, e.target.value)}
-                          className="w-14 rounded border border-neutral-200 px-1 py-0.5 tabular-nums max-sm:w-[4.25rem] max-sm:py-1.5" />
+                          className="w-14 rounded-[3px] border border-[#D6D6D2] bg-white px-1 py-0.5 tabular-nums max-sm:w-[4.25rem] max-sm:py-1.5" />
                       </td>
                     ))}
                     <td>
                       <button aria-label={`Remove visit ${i + 1}`}
                         onClick={() => { setRows(rs => rs.filter((_, j) => j !== i)); setSource(null); }}
-                        className="px-1 text-neutral-400 hover:text-red-600 max-sm:px-3 max-sm:py-2 max-sm:text-base">×</button>
+                        className="px-1 text-muted/70 hover:text-[#A8322B] max-sm:px-3 max-sm:py-2 max-sm:text-base">×</button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={() => setRows(rs => [...rs, emptyRow()])}
-              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
+              className="rounded-[3px] border border-[#CFCFCB] bg-white px-3 py-1.5 text-[14px] hover:border-ink/40 max-sm:py-2 max-sm:text-[15px]">
               + Add visit
             </button>
             <button onClick={() => { setRows([emptyRow(), emptyRow(), emptyRow()]); setResults(null); setSource(null); }}
-              className="rounded border border-neutral-300 px-2 py-1 text-xs hover:bg-neutral-50 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
+              className="rounded-[3px] border border-[#CFCFCB] bg-white px-3 py-1.5 text-[14px] hover:border-ink/40 max-sm:py-2 max-sm:text-[15px]">
               Clear
             </button>
             <button onClick={run} disabled={busy}
-              className="ml-auto rounded bg-accent px-4 py-1 text-xs font-semibold text-white disabled:opacity-50 max-sm:py-2 max-sm:text-sm">
+              className="ml-auto rounded-[3px] bg-accent px-5 py-1.5 text-[14px] font-bold text-white hover:bg-[#1557AD] disabled:opacity-50 max-sm:py-2 max-sm:text-[15px]">
               {busy ? 'Scoring…' : 'Score patient'}
             </button>
           </div>
           {rangeWarnings.map(w => (
-            <p key={w} className="mt-2 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] text-amber-900">
+            <p key={w} className="mt-2 border-l-2 border-[#C9813F] bg-[#FDF4EC] px-2 py-1 text-[12.5px] text-[#6B3410]">
               ⚠ {w}
             </p>
           ))}
-          {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
+          {error && <p className="mt-2 text-[13px] text-[#A8322B]">{error}</p>}
         </div>
       </section>
 
       <section className="min-w-0 space-y-4">
         {results && last && cfg && series ? (
           <>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-neutral-200 bg-white p-4">
-                <p className="text-[11px] text-neutral-500">Current zone</p>
-                <p className="text-xl font-bold" style={{ color: ZONE_COLOR[last.zone] }}>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6">
+              <div className="border-t border-ink/80 pt-3">
+                <p className="text-[12.5px] text-muted">Current zone</p>
+                <p className="mt-1 font-serif text-[30px] font-medium leading-none sm:text-[36px]" style={{ color: ZONE_COLOR[last.zone] }}>
                   {last.zone}
                 </p>
-                <p className="text-[11px] text-neutral-400">month {Math.round(last.months)}</p>
+                <p className="mt-1.5 text-[12.5px] text-muted">month {Math.round(last.months)}</p>
               </div>
-              <div className="rounded-xl border border-neutral-200 bg-white p-4">
-                <p className="text-[11px] text-neutral-500">2-year progression probability</p>
-                <p className="text-xl font-bold">{(100 * last.p2yr).toFixed(0)}%</p>
-              </div>
-              <div className="rounded-xl border border-neutral-200 bg-white p-4">
-                <p className="text-[11px] text-neutral-500">Assessments</p>
-                <p className="text-xl font-bold">{results.length}</p>
-                <p className="text-[11px] text-neutral-400">every 3 months</p>
+              <div className="border-t border-ink/80 pt-3">
+                <p className="text-[12.5px] text-muted">Assessments</p>
+                <p className="mt-1 font-serif text-[30px] font-medium leading-none sm:text-[36px]">{results.length}</p>
+                <p className="mt-1.5 text-[12.5px] text-muted">every 3 months</p>
               </div>
             </div>
             {staleDays > 90 && (
-              <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <p className="border-l-2 border-[#C9813F] bg-[#FDF4EC] px-3 py-2 text-[13px] text-[#6B3410]">
                 ⚠ The latest assessment is {Math.round(staleDays)} days after the
                 most recent lab. CALM still scores it from the last available
                 labs, but estimates are most reliable with labs drawn within 3
                 months.
               </p>
             )}
-            <div className="rounded-xl border border-neutral-200 bg-white p-4">
-              <h2 className="mb-1 text-sm font-semibold">Risk trajectory</h2>
+            <div className="pt-2">
+              <h2 className="mb-2 font-serif text-[22px] font-medium">Risk trajectory</h2>
               <RiskChart xMax={xMax} zones={cfg.arms[arm].zones}
                 points={results.map(r => ({
                   months: r.months, cal: r.calibrated, zone: r.zone, p2yr: r.p2yr,
-                }))} />
-              {parity !== null && (
-                <p className="mt-1 text-[11px] text-neutral-500">
-                  Scored live in this browser. Matches the precomputed example
-                  page to within {parity < 1e-4 ? '0.0001' : parity.toFixed(4)}.
+                }))}
+                heat={heat} selected={heat ? sel : null} showProbability={false}
+                onSelect={heat ? setSel : undefined} />
+              {heat && <div className="mt-1"><HeatLegend /></div>}
+              {attrPending && (
+                <p className="mt-1 text-[12.5px] text-muted">Computing lab contributions…</p>
+              )}
+              {attrFailed && (
+                <p className="mt-1 text-[12.5px] text-muted">
+                  Lab contributions could not be computed. The scores above are
+                  unaffected.
                 </p>
               )}
             </div>
-            <div className="rounded-xl border border-neutral-200 bg-white p-4">
-              <h2 className="mb-2 text-sm font-semibold">Labs (model units)</h2>
+            {heat && selRes && sel !== null && (
+              <div className="bg-band p-4 text-[15px] sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[14px] text-muted">
+                    Assessment at month {Math.round(selRes.months)}
+                    {' · '}<span style={{ color: ZONE_COLOR[selRes.zone] }}>{selRes.zone}</span>
+                  </p>
+                  <div className="flex shrink-0 gap-1">
+                    <button aria-label="Previous assessment" disabled={sel === 0}
+                      onClick={() => setSel(Math.max(0, sel - 1))}
+                      className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#CFCFCB] bg-white text-lg leading-none hover:border-ink/40 disabled:opacity-40 sm:h-8 sm:w-8 sm:text-base">‹</button>
+                    <button aria-label="Next assessment" disabled={sel === results.length - 1}
+                      onClick={() => setSel(Math.min(results.length - 1, sel + 1))}
+                      className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#CFCFCB] bg-white text-lg leading-none hover:border-ink/40 disabled:opacity-40 sm:h-8 sm:w-8 sm:text-base">›</button>
+                  </div>
+                </div>
+                <p className="mt-3 text-[14px] font-bold">Largest contributions</p>
+                <Contributions rows={heat.rows} values={heat.values[sel]} />
+                <p className="mt-3 text-[12.5px] leading-snug text-muted">
+                  Red labs pushed this assessment's score up and blue labs pulled
+                  it down, measured from a cohort-average patient in units of
+                  their spread across the MSK cohort (integrated gradients, as on
+                  the example pages). Click any assessment on the chart to
+                  inspect it.
+                </p>
+              </div>
+            )}
+            <div className="border-t border-rule pt-5">
+              <h2 className="mb-3 font-serif text-[22px] font-medium">Labs (model units)</h2>
               <LabPanels days={series.days} values={series.values} xMax={xMax} />
             </div>
-            <p className="text-[11px] text-neutral-500">
-              The lab-contribution heat map is shown for example synthetic-patients only:
-              it needs model gradients, which this in-browser version of CALM
-              does not compute.
-            </p>
           </>
         ) : (
-          <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-white px-6 text-center text-sm text-neutral-500 sm:h-64">
+          <div className="flex h-36 items-center justify-center border border-dashed border-[#CFCFCB] px-6 text-center text-[15px] text-muted sm:h-64">
             Enter a diagnosis date and at least two visits, then score.
             Or start from an example synthetic-patient and change their labs.
           </div>

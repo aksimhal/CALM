@@ -40,20 +40,20 @@ export default function Scrubber({ p, cfg }: { p: ExamplePatient; cfg: CalmConfi
     Record<Marker, number[]>;
 
   return (
-    <div className="rounded-xl border border-neutral-200 bg-white p-4 sm:p-5">
+    <div className="bg-band p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-3">
         <button onClick={() => {
           if (!playing) trackEvent('how CALM works: pressed play');
           if (i >= n - 1) setI(0); setPlaying(v => !v);
         }}
-          className="min-w-16 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white sm:px-3 sm:py-1.5 sm:text-xs"
+          className="min-w-20 rounded-[3px] bg-accent px-4 py-2.5 text-[15px] font-bold text-white hover:bg-[#1557AD] sm:py-1.5 sm:text-[14px]"
           aria-label={playing ? 'Pause' : 'Play through follow-up'}>
           {playing ? 'Pause' : i >= n - 1 ? 'Replay' : 'Play'}
         </button>
         <input type="range" min={0} max={n - 1} value={i}
           onChange={e => { setPlaying(false); setI(Number(e.target.value)); }}
-          aria-label="Assessment" className="h-9 min-w-40 flex-1 accent-[#0F6B62] sm:h-auto" />
-        <p className="w-full text-sm sm:w-auto">
+          aria-label="Assessment" className="h-9 min-w-40 flex-1 accent-[#1A66C9] sm:h-auto" />
+        <p className="w-full text-[15px] sm:w-auto">
           Month <strong>{Math.round(m)}</strong>: CALM has seen{' '}
           <strong>{seen}</strong> visits →{' '}
           <strong style={{ color: ZONE_COLOR[l.zone] }}>{l.zone}</strong>,{' '}

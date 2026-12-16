@@ -24,7 +24,7 @@ export default function FourViews({ p }: { p: ExamplePatient }) {
   const months = p.visits.days.map(d => d / 30.44);
   const xMax = Math.ceil(months.at(-1)! / 12) * 12;
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       {VIEWS.map(v => (
         <Mini key={v.col} title={v.title} note={v.note} xMax={xMax}
           months={months} vals={feats.map(r => r[v.col])} zeroLine={v.col !== 0} />
@@ -45,9 +45,9 @@ function Mini({ title, note, months, vals, xMax, zeroLine }: {
   const y = (v: number) => m + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - 2 * m);
   const d = vals.map((v, i) => `${i ? 'L' : 'M'}${x(months[i])},${y(v)}`).join('');
   return (
-    <div ref={ref} className="rounded-lg border border-neutral-200 bg-white p-3">
-      <p className="text-xs font-semibold text-neutral-800">{title}</p>
-      <p className="text-[11px] text-neutral-500">{note}</p>
+    <div ref={ref} className="bg-band p-3 sm:p-4">
+      <p className="text-[14px] font-bold">{title}</p>
+      <p className="text-[12.5px] text-muted">{note}</p>
       <svg width={W} height={H} className="mt-1" role="img" aria-label={title}>
         {zeroLine && (
           <line x1={m} x2={W - m} y1={y(0)} y2={y(0)} stroke="#bbb" strokeDasharray="3 3" />

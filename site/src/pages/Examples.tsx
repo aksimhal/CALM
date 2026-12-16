@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import RiskChart, { HeatLegend } from '../components/RiskChart';
 import LabPanels from '../components/LabPanels';
+import Contributions from '../components/Contributions';
 import { handoff, loadExamples, type ExamplePatient } from '../lib/examples';
 import { ARM_LABEL, loadConfig, type CalmConfig } from '../lib/model';
 import { MAYO_LABEL } from '../lib/labs';
@@ -61,15 +62,11 @@ export default function Examples({ id }: { id?: string }) {
   }, [p]);
 
   if (!pats || !p || !cfg || !view) {
-    return <div className="p-10 text-sm text-neutral-500">Loading examples…</div>;
+    return <div className="mx-auto max-w-6xl px-5 py-10 text-[15px] text-muted">Loading examples…</div>;
   }
   const ac = cfg.arms[p.arm];
   const l = sel !== null ? p.python[sel] : null;
   const nVisits = l ? p.visits.days.filter(d => d <= l.day).length : 0;
-  const drivers = l
-    ? p.heat_rows.map((r, i) => ({ r, v: l.attr[i] }))
-      .sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3)
-    : [];
 
   const openInCalculator = () => {
     trackEvent('examples: opened a synthetic-patient in the calculator');
@@ -77,66 +74,57 @@ export default function Examples({ id }: { id?: string }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Example synthetic-patients</h1>
-      <p className="mt-2 max-w-3xl text-sm text-neutral-600">
+    <div className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:pt-14">
+      <h1 className="font-serif text-[38px] font-medium leading-[1.1] sm:text-[48px]">Example <span className="whitespace-nowrap">synthetic-patients</span></h1>
+      <p className="mt-4 max-w-[720px] text-[17px] leading-[1.6] text-ink/90">
         Each page below is the CALM dashboard for one synthetic-patient: the risk score
         every 3 months, which labs pushed it up or down, and the labs
-        themselves. <strong className="text-neutral-800">These are
+        themselves. <strong>These are
         synthetic-patients.</strong> Their labs were generated to show common courses of
         smoldering myeloma and then scored by the real CALM model; their
         outcomes are part of the simulation.
       </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 md:grid-cols-3 lg:grid-cols-6">
         {pats.map(x => (
           <a key={x.id} href={`#/examples/${x.id}`}
             aria-current={x.id === p.id ? 'true' : undefined}
-            className={`rounded-lg border bg-white p-3 text-left transition-shadow hover:shadow-sm ${
-              x.id === p.id ? 'border-accent ring-1 ring-accent' : 'border-neutral-200'}`}>
-            <p className="text-[13px] font-semibold leading-snug text-neutral-800">{x.title}</p>
-            <p className="mt-1 text-[11px] text-neutral-500">
+            className={`block border-t-2 pt-2.5 text-left transition-colors ${
+              x.id === p.id ? 'border-ink' : 'border-rule hover:border-ink/40'}`}>
+            <p className={`text-[15px] font-bold leading-snug ${x.id === p.id ? 'text-ink' : 'text-ink/80'}`}>{x.title}</p>
+            <p className="mt-1 text-[12.5px] text-muted">
               Mayo {MAYO_LABEL[x.mayo].toLowerCase()}
               {x.bmpc === null ? ' · blood only' : ''}
             </p>
             <ZoneStrip p={x} className="mt-2" />
-            <p className="mt-1.5 text-[11px] text-neutral-500">{outcomeText(x)}</p>
+            <p className="mt-1.5 text-[12.5px] text-muted">{outcomeText(x)}</p>
           </a>
         ))}
       </div>
 
-      <section className="mt-8 rounded-xl border border-neutral-200 bg-white p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-semibold">{p.title}</h2>
-            <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
-              <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-white">Synthetic-patient</span>
-              {p.arm === 'calm' && (
-                <span className="rounded-full bg-neutral-100 px-2 py-0.5">
-                  Mayo 20/2/20 at diagnosis: {MAYO_LABEL[p.mayo].toLowerCase()}
-                </span>
-              )}
-              <span className="rounded-full bg-neutral-100 px-2 py-0.5">
-                {p.bmpc !== null ? `Bone marrow plasma cells ${p.bmpc}%`
-                  : 'No bone marrow result'}
-              </span>
-              <span className="rounded-full bg-neutral-100 px-2 py-0.5">
-                Model: {ARM_LABEL[p.arm]}
-              </span>
-              <span className={`rounded-full px-2 py-0.5 ${p.outcome.progressed
-                ? 'bg-red-50 text-red-800' : 'bg-neutral-100'}`}>
-                {outcomeText(p)}
-              </span>
-            </div>
-          </div>
+      <section className="mt-12 border-t border-rule pt-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+          <h2 className="font-serif text-[30px] font-medium leading-tight sm:text-[34px]">{p.title}</h2>
           <button onClick={openInCalculator}
-            className="rounded-md border border-accent px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent-soft">
-            Edit these labs in the calculator →
+            className="py-2 text-[16px] text-accent hover:underline sm:py-0">
+            Edit these labs in the calculator ›
           </button>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-neutral-600">{p.story}</p>
+        <p className="mt-2 flex flex-wrap gap-x-2 text-[14px] text-muted">
+          <span className="font-bold text-ink">Synthetic-patient</span>
+          {p.arm === 'calm' && (
+            <><span aria-hidden>·</span><span>Mayo 20/2/20 at diagnosis: {MAYO_LABEL[p.mayo].toLowerCase()}</span></>
+          )}
+          <span aria-hidden>·</span>
+          <span>{p.bmpc !== null ? `Bone marrow plasma cells ${p.bmpc}%` : 'No bone marrow result'}</span>
+          <span aria-hidden>·</span>
+          <span>Model: {ARM_LABEL[p.arm]}</span>
+          <span aria-hidden>·</span>
+          <span className={p.outcome.progressed ? 'text-[#A8322B]' : ''}>{outcomeText(p)}</span>
+        </p>
+        <p className="mt-4 max-w-[720px] text-[17px] leading-[1.6]">{p.story}</p>
 
-        <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_270px]">
           <div className="min-w-0">
             <RiskChart points={view.points} zones={ac.zones} xMax={view.xMax}
               event={{ months: view.endM, progressed: p.outcome.progressed }}
@@ -146,65 +134,56 @@ export default function Examples({ id }: { id?: string }) {
           </div>
 
           {l && (
-            <aside className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm">
+            <aside className="self-start bg-band p-5 text-[15px]">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-neutral-500">
+                <p className="text-[14px] text-muted">
                   Assessment at month {Math.round(l.day / DPM)}
                 </p>
                 <div className="flex gap-1">
                   <button aria-label="Previous assessment"
                     disabled={sel === 0}
                     onClick={() => setSel(Math.max(0, (sel ?? 0) - 1))}
-                    className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-300 bg-white text-lg leading-none hover:bg-neutral-50 disabled:opacity-40 sm:h-7 sm:w-7 sm:text-base">‹</button>
+                    className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#CFCFCB] bg-white text-lg leading-none hover:border-ink/40 disabled:opacity-40 sm:h-8 sm:w-8 sm:text-base">‹</button>
                   <button aria-label="Next assessment"
                     disabled={sel === p.python.length - 1}
                     onClick={() => setSel(Math.min(p.python.length - 1, (sel ?? 0) + 1))}
-                    className="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-300 bg-white text-lg leading-none hover:bg-neutral-50 disabled:opacity-40 sm:h-7 sm:w-7 sm:text-base">›</button>
+                    className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#CFCFCB] bg-white text-lg leading-none hover:border-ink/40 disabled:opacity-40 sm:h-8 sm:w-8 sm:text-base">›</button>
                 </div>
               </div>
-              <p className="mt-2 text-2xl font-bold" style={{ color: ZONE_COLOR[l.zone] }}>
+              <p className="mt-2 font-serif text-[34px] font-medium leading-none" style={{ color: ZONE_COLOR[l.zone] }}>
                 {l.zone}
               </p>
-              <p className="text-neutral-700">
+              <p className="mt-2">
                 2-year progression probability{' '}
                 <strong>{(100 * l.p2yr).toFixed(0)}%</strong>
               </p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-[13px] text-muted">
                 Uses all {nVisits} visits up to this point. Calibrated score{' '}
                 {l.cal.toFixed(2)}.
               </p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              <p className="mt-5 border-t border-rule pt-3 text-[14px] font-bold">
                 Largest contributions
               </p>
-              <ul className="mt-1.5 space-y-1">
-                {drivers.map(d => (
-                  <li key={d.r} className="flex justify-between gap-2">
-                    <span>{d.r}</span>
-                    <span className={d.v >= 0 ? 'text-[#C4443C]' : 'text-[#2F5FA8]'}>
-                      {d.v >= 0 ? 'raises' : 'lowers'} {Math.abs(d.v).toFixed(1)} SD
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[11px] text-neutral-500">
+              <Contributions rows={p.heat_rows} values={l.attr} />
+              <p className="mt-4 text-[12.5px] text-muted">
                 Click any assessment on the chart to inspect it.
               </p>
             </aside>
           )}
         </div>
 
-        <h3 className="mt-8 text-sm font-semibold">The six labs CALM reads</h3>
-        <div className="mt-3">
+        <h3 className="mt-12 font-serif text-[24px] font-medium">The six labs CALM reads</h3>
+        <div className="mt-4">
           <LabPanels days={p.visits.days} values={view.values} xMax={view.xMax}
             eventMonths={p.outcome.progressed ? view.endM : undefined}
             cursorMonths={l ? l.day / DPM : null} />
         </div>
       </section>
 
-      <section className="mt-8 grid gap-6 text-sm text-neutral-600 md:grid-cols-3">
+      <section className="mt-14 grid gap-x-10 gap-y-6 text-[15px] leading-[1.6] text-ink/85 md:grid-cols-3">
         <div>
-          <h3 className="font-semibold text-neutral-800">The risk trajectory</h3>
-          <p className="mt-1">
+          <h3 className="border-t border-ink/80 pt-3 text-[16px] font-bold text-ink">The risk trajectory</h3>
+          <p className="mt-1.5">
             One dot every 3 months. Each dot is CALM's calibrated risk score using
             only the labs available on that day. The shaded bands are the risk
             zones; their boundaries are set so each zone's 2-year progression rate
@@ -212,8 +191,8 @@ export default function Examples({ id }: { id?: string }) {
           </p>
         </div>
         <div>
-          <h3 className="font-semibold text-neutral-800">The heat map</h3>
-          <p className="mt-1">
+          <h3 className="border-t border-ink/80 pt-3 text-[16px] font-bold text-ink">The heat map</h3>
+          <p className="mt-1.5">
             Each column explains the dot above it: red labs pushed that score up,
             blue labs pulled it down. Contributions come from integrated gradients
             and are shown in units of their spread across the MSK cohort, so
@@ -221,8 +200,8 @@ export default function Examples({ id }: { id?: string }) {
           </p>
         </div>
         <div>
-          <h3 className="font-semibold text-neutral-800">The lab panels</h3>
-          <p className="mt-1">
+          <h3 className="border-t border-ink/80 pt-3 text-[16px] font-bold text-ink">The lab panels</h3>
+          <p className="mt-1.5">
             The raw values CALM saw, in the units it was trained on. The shaded
             line marks the assessment selected above; a dashed red line marks
             progression.

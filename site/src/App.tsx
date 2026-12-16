@@ -32,48 +32,36 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       {DRAFT_BANNER && (
-        <div role="note" className="border-b border-orange-300 bg-orange-100 px-4 py-2 text-center text-xs font-medium text-orange-900">
+        <div role="note" className="border-b border-[#EFD9C6] bg-[#FDF4EC] px-4 py-2 text-center text-[13px] text-[#8A3B12]">
           {DRAFT_BANNER}
         </div>
       )}
-      {/* pinned while scrolling on laptops; on phones it scrolls away to free the screen */}
-      <header className="z-30 border-b border-neutral-200 bg-white/90 backdrop-blur sm:sticky sm:top-0">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1.5 px-4 py-2.5 sm:px-6 sm:py-3">
-          <a href="#/" className="flex items-baseline gap-2">
-            <span className="text-xl font-bold tracking-tight text-accent">CALM</span>
-            <span className="self-center rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
-              Beta
-            </span>
-            <span className="hidden text-xs text-neutral-500 sm:inline">
-              Cancer AI Longitudinal Modeling
-            </span>
-          </a>
-          <nav className="-mx-2 flex w-full gap-0.5 overflow-x-auto whitespace-nowrap text-sm sm:mx-0 sm:w-auto sm:gap-1"
-            aria-label="Main">
-            {NAV.map(n => (
-              <a key={n.path} href={`#/${n.path}`}
-                aria-current={page === n.path ? 'page' : undefined}
-                className={`rounded-md px-2 py-2 transition-colors sm:px-3 sm:py-1.5 ${
-                  page === n.path
-                    ? 'bg-accent-soft font-semibold text-accent'
-                    : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'}`}>
-                <span className="sm:hidden">{n.short}</span>
-                <span className="hidden sm:inline">{n.label}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 pt-5 pb-3 sm:pb-4">
+        <a href="#/" className="flex items-baseline gap-2">
+          <span className="font-serif text-[26px] font-medium leading-none">CALM</span>
+          <span className="text-[13px] text-muted">Beta</span>
+        </a>
+        <nav className="flex w-full gap-x-5 overflow-x-auto whitespace-nowrap text-[15px] sm:w-auto sm:gap-x-7"
+          aria-label="Main">
+          {NAV.map(n => (
+            <a key={n.path} href={`#/${n.path}`}
+              aria-current={page === n.path ? 'page' : undefined}
+              className={`py-1.5 transition-colors ${page === n.path
+                ? 'text-ink underline decoration-1 underline-offset-[6px]'
+                : 'text-muted hover:text-ink'}`}>
+              <span className="sm:hidden">{n.short}</span>
+              <span className="hidden sm:inline">{n.label}</span>
+            </a>
+          ))}
+        </nav>
       </header>
 
       {/* on every page */}
-      <div className="border-b border-accent/15 bg-accent-soft/60">
-        <p className="mx-auto max-w-6xl px-4 py-2 text-xs text-neutral-700 sm:px-6">
-          <span className="font-semibold text-accent">Beta.</span>{' '}
+      <div className="border-b border-rule">
+        <p className="mx-auto max-w-6xl px-5 pb-3 text-[13px] text-muted">
           This website is still under development. Having issues? Email{' '}
           {CONTACT_NAME} at{' '}
-          <a className="font-medium text-accent underline" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>.
+          <a className="text-accent" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </div>
 
@@ -86,34 +74,34 @@ export default function App() {
         </ErrorBoundary>
       </main>
 
-      <footer className="border-t border-neutral-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-xs text-neutral-500 sm:px-6 md:grid-cols-3">
+      <footer className="bg-band">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-[13px] leading-relaxed text-muted md:grid-cols-3">
           <div>
-            <p className="font-semibold text-neutral-700">For research use only</p>
-            <p className="mt-1">
+            <p className="font-serif text-[17px] font-medium text-ink">For research use only</p>
+            <p className="mt-1.5">
               CALM is not a medical device. It must not be used to make decisions about the
               care of an individual patient. Patients with questions about their
               own risk should talk with their hematologist.
             </p>
           </div>
           <div>
-            <p className="font-semibold text-neutral-700">Model</p>
-            <p className="mt-1">
+            <p className="font-serif text-[17px] font-medium text-ink">Model</p>
+            <p className="mt-1.5">
               This website currently loads {MODEL_VERSION}, trained at MSKCC.
             </p>
           </div>
           <div>
-            <p className="font-semibold text-neutral-700">Citation and code</p>
-            <p className="mt-1">
+            <p className="font-serif text-[17px] font-medium text-ink">Citation and code</p>
+            <p className="mt-1.5">
               Simhal AK, Firestone RS, et al.{' '}
-              <a className="underline" href={PREPRINT_URL}>{PREPRINT_TITLE}</a>.
+              <a className="text-accent" href={PREPRINT_URL}>{PREPRINT_TITLE}</a>.
               medRxiv 2026. doi:{PREPRINT_DOI}
             </p>
-            <p className="mt-1">
-              Code and weights: <a className="underline" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
+            <p className="mt-1.5">
+              Code and weights: <a className="text-accent" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
             </p>
-            <p className="mt-1">
-              Questions or issues: <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            <p className="mt-1.5">
+              Questions or issues: <a className="text-accent" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
         </div>

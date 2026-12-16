@@ -17,6 +17,8 @@ interface Props {
   /** grey out assessments after this index (used by the explainer scrubber) */
   revealUntil?: number;
   trajHeight?: number;
+  /** show the 2-year progression probability in the hover tooltip */
+  showProbability?: boolean;
 }
 
 const ROW_H = 17;
@@ -37,7 +39,7 @@ export function niceTicks(max: number, target = 8): number[] {
 
 export default function RiskChart({
   points, zones, xMax, event, heat, selected, onSelect, revealUntil,
-  trajHeight = 250,
+  trajHeight = 250, showProbability = true,
 }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
@@ -180,7 +182,7 @@ export default function RiskChart({
       </svg>
 
       {tip && hovered !== null && (
-        <div className="pointer-events-none absolute z-10 rounded-md border border-neutral-200 bg-white/95 px-2.5 py-1.5 text-xs shadow-sm"
+        <div className="pointer-events-none absolute z-10 rounded-[3px] border border-rule bg-white/95 px-2.5 py-1.5 text-[12.5px] shadow-sm"
           style={{
             left: Math.min(x(tip.months) + 10, W - 170),
             top: Math.max(0, y(tip.cal) - 64),
@@ -191,9 +193,9 @@ export default function RiskChart({
               {tip.zone}
             </span>{' '}· score {tip.cal.toFixed(2)}
           </p>
-          <p>2-year progression: {(100 * tip.p2yr).toFixed(0)}%</p>
+          {showProbability && <p>2-year progression: {(100 * tip.p2yr).toFixed(0)}%</p>}
           {heat && (
-            <p className="text-neutral-500">
+            <p className="text-muted">
               Top driver: {topDriver(heat.rows, heat.values[hovered])}
             </p>
           )}
@@ -212,7 +214,7 @@ export function topDriver(rows: string[], vals: number[]): string {
 export function HeatLegend() {
   const stops = Array.from({ length: 41 }, (_, i) => -3 + (6 * i) / 40);
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-600">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
       <span>Contribution to risk score (cohort SD)</span>
       <span className="text-[#2F5FA8]">lowers</span>
       <span className="flex h-2.5 w-40 overflow-hidden rounded-sm">

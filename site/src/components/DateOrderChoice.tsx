@@ -13,9 +13,9 @@ export default function DateOrderChoice({ example, value, onChange }: {
     <div className="flex flex-wrap gap-2" role="group" aria-label="Date order">
       {options.map(({ o, label }) => (
         <button key={o} type="button" onClick={() => onChange(o)} aria-pressed={value === o}
-          className={`rounded border px-2.5 py-1 text-xs transition-colors ${value === o
-            ? 'border-accent bg-accent-soft font-semibold text-accent'
-            : 'border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50'}`}>
+          className={`rounded-[3px] border px-2.5 py-1 text-[13px] transition-colors ${value === o
+            ? 'border-accent bg-accent-soft font-bold text-accent'
+            : 'border-[#CFCFCB] bg-white text-ink hover:border-ink/40'}`}>
           {label}: {example} = {longDate(parseDate(example, o))}
         </button>
       ))}

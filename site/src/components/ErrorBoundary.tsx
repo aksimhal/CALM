@@ -26,17 +26,17 @@ export default class ErrorBoundary extends Component<Props, { error: Error | nul
     const { error } = this.state;
     if (!error) return this.props.children;
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-sm sm:px-6">
-        <h1 className="text-lg font-semibold">Something went wrong on this page</h1>
-        <p className="mt-2 text-neutral-600">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-[15px]">
+        <h1 className="font-serif text-[28px] font-medium">Something went wrong on this page</h1>
+        <p className="mt-2 text-muted">
           Nothing you entered left this browser. Reload the page, or pick
           another page above.
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-md border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-700">
+        <pre className="mt-4 overflow-x-auto bg-band p-3 text-[12.5px] text-ink/85">
           {error.message}
         </pre>
         <button onClick={() => window.location.reload()}
-          className="mt-4 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white">
+          className="mt-4 rounded-[3px] bg-accent px-4 py-1.5 text-[14px] font-bold text-white">
           Reload
         </button>
       </div>

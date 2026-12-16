@@ -220,7 +220,7 @@ calculation against the Python package. On every push to `main` that touches
 | Path | Contents |
 | --- | --- |
 | `site/src/content/results.ts` | every number quoted on the site (MSK results), from the manuscript |
-| `site/public/model/` | the released model as one ONNX file per model (`calm.onnx`, `calm_blood.onnx`), each averaging the five networks; input scaling and calibration (`config.json`); the feature-test synthetic-patients (`goldens.json`) |
+| `site/public/model/` | the released model as one ONNX file per model (`calm.onnx`, `calm_blood.onnx`), each averaging the five networks; the same model's integrated gradients for the calculator's lab contributions (`calm_attr.onnx`, `calm_blood_attr.onnx`); input scaling and calibration (`config.json`); the feature-test synthetic-patients (`goldens.json`) |
 | `site/public/examples/patients.json` | example synthetic-patients, precomputed with CALM, with integrated-gradients heat maps |
 | `site/public/data/cohort_template.csv` | header-only column template for the calculator's cohort mode (hidden on the site for now) |
 
