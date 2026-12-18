@@ -85,13 +85,15 @@ export default function Examples({ id }: { id?: string }) {
         outcomes are part of the simulation.
       </p>
 
-      <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 md:grid-cols-3 lg:grid-cols-6">
+      <p className="mt-8 font-serif text-[19px] italic text-ink/70">Choose a synthetic-patient</p>
+      <nav aria-label="Example synthetic-patients"
+        className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-3 lg:grid-cols-6">
         {pats.map(x => (
           <a key={x.id} href={`#/examples/${x.id}`}
-            aria-current={x.id === p.id ? 'true' : undefined}
-            className={`block border-t-2 pt-2.5 text-left transition-colors ${
-              x.id === p.id ? 'border-ink' : 'border-rule hover:border-ink/40'}`}>
-            <p className={`text-[15px] font-bold leading-snug ${x.id === p.id ? 'text-ink' : 'text-ink/80'}`}>{x.title}</p>
+            aria-current={x.id === p.id ? 'page' : undefined}
+            className={`group block border-t-[3px] px-2.5 pt-2.5 pb-3 text-left transition-colors ${
+              x.id === p.id ? 'border-accent bg-band' : 'border-rule hover:border-accent/50 hover:bg-band'}`}>
+            <p className={`text-[15px] font-bold leading-snug ${x.id === p.id ? 'text-ink' : 'text-accent group-hover:underline'}`}>{x.title}</p>
             <p className="mt-1 text-[12.5px] text-muted">
               Mayo {MAYO_LABEL[x.mayo].toLowerCase()}
               {x.bmpc === null ? ' · blood only' : ''}
@@ -100,13 +102,13 @@ export default function Examples({ id }: { id?: string }) {
             <p className="mt-1.5 text-[12.5px] text-muted">{outcomeText(x)}</p>
           </a>
         ))}
-      </div>
+      </nav>
 
       <section className="mt-12 border-t border-rule pt-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
           <h2 className="font-serif text-[30px] font-medium leading-tight sm:text-[34px]">{p.title}</h2>
           <button onClick={openInCalculator}
-            className="py-2 text-[16px] text-accent hover:underline sm:py-0">
+            className="rounded-[3px] border border-accent px-4 py-2 text-[15px] font-bold text-accent transition-colors hover:bg-accent hover:text-white">
             Edit these labs in the calculator ›
           </button>
         </div>
@@ -165,9 +167,6 @@ export default function Examples({ id }: { id?: string }) {
                 Largest contributions
               </p>
               <Contributions rows={p.heat_rows} values={l.attr} />
-              <p className="mt-4 text-[12.5px] text-muted">
-                Click any assessment on the chart to inspect it.
-              </p>
             </aside>
           )}
         </div>

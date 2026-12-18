@@ -9,7 +9,7 @@ export default function About() {
       <h1 className="font-serif text-[38px] font-medium leading-[1.1] sm:text-[48px]">About</h1>
       <p className="mt-4 text-[17px] leading-[1.6] text-ink/90">
         CALM is described in the preprint{' '}
-        <a className="text-accent" href={PREPRINT_URL}>
+        <a className="text-link" href={PREPRINT_URL}>
           <em>{PREPRINT_TITLE}</em>
         </a>{' '}
         (medRxiv, 2026).

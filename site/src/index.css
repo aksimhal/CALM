@@ -39,6 +39,17 @@ body {
   input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 }
 
+/* Links inside running text: underlined so they read as links. Stand-alone
+   action links ("Try CALM ›") stay plain and underline on hover. */
+@utility text-link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  &:hover { text-decoration-color: var(--color-accent); }
+}
+
 /* long-form text on the explainer */
 .prose-calm p { @apply text-[17px] leading-[1.65] text-ink; }
 .prose-calm p + p { @apply mt-4; }

@@ -69,7 +69,9 @@ function OnThisPage() {
               onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}
               className="group flex w-full items-baseline gap-2.5 text-left">
               <span className="font-serif text-[15px] text-muted">{i + 1}</span>
-              <span className="text-[16px] text-ink group-hover:text-accent">{label}</span>
+              <span className="text-[16px] text-accent group-hover:underline">
+                {label}<span aria-hidden className="ml-1 text-[13px]">↓</span>
+              </span>
             </button>
           </li>
         ))}
@@ -362,7 +364,7 @@ export default function Explainer() {
         </p>
         <p className="mt-3 text-[15px] text-muted">
           Need help? Email {CONTACT_NAME} at{' '}
-          <a className="text-accent" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </Section>
 
@@ -470,7 +472,7 @@ export default function Explainer() {
             ['Inputs', 'Visit dates and six labs (involved and uninvolved FLC in mg/dL; M-spike, total protein, albumin, hemoglobin in g/dL); optional BMPC % at diagnosis.'],
             ['Outputs', 'Every 3 months from diagnosis: a calibrated risk score, a 2-year progression probability, and a low, intermediate or high zone.'],
             ['Version', MODEL_VERSION],
-            ['Preprint', <a href={PREPRINT_URL} className="text-accent">medRxiv 2026, doi:{PREPRINT_DOI}</a>],
+            ['Preprint', <a href={PREPRINT_URL} className="text-link">medRxiv 2026, doi:{PREPRINT_DOI}</a>],
             ['License', "Code and the website's model files under AGPL-3.0; the Python weights will be released on publication."],
           ] as [string, ReactNode][]).map(([k, v]) => (
             <div key={k} className="contents">

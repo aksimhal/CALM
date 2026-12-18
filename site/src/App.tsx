@@ -32,7 +32,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       {DRAFT_BANNER && (
-        <div role="note" className="border-b border-[#EFD9C6] bg-[#FDF4EC] px-4 py-2 text-center text-[13px] text-[#8A3B12]">
+        <div role="note" className="border-b border-[#EFD9C6] bg-[#FDF4EC] px-4 py-2.5 text-center text-[15px] leading-snug text-[#8A3B12] sm:text-[16px]">
           {DRAFT_BANNER}
         </div>
       )}
@@ -61,7 +61,7 @@ export default function App() {
         <p className="mx-auto max-w-6xl px-5 pb-3 text-[13px] text-muted">
           This website is still under development. Having issues? Email{' '}
           {CONTACT_NAME} at{' '}
-          <a className="text-accent" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </div>
 
@@ -94,14 +94,14 @@ export default function App() {
             <p className="font-serif text-[17px] font-medium text-ink">Citation and code</p>
             <p className="mt-1.5">
               Simhal AK, Firestone RS, et al.{' '}
-              <a className="text-accent" href={PREPRINT_URL}>{PREPRINT_TITLE}</a>.
+              <a className="text-link" href={PREPRINT_URL}>{PREPRINT_TITLE}</a>.
               medRxiv 2026. doi:{PREPRINT_DOI}
             </p>
             <p className="mt-1.5">
-              Code and weights: <a className="text-accent" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
+              Code and weights: <a className="text-link" href={CODE_URL}>github.com/aksimhal/CALM</a> (AGPL-3.0).
             </p>
             <p className="mt-1.5">
-              Questions or issues: <a className="text-accent" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              Questions or issues: <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
         </div>

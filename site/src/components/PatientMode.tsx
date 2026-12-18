@@ -219,7 +219,7 @@ export default function PatientMode() {
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-[22px] font-medium">Patient</h2>
             <a href="#/examples" className="text-[13.5px] text-accent hover:underline">
-              Start from an example synthetic-patient
+              Start from an example synthetic-patient ›
             </a>
           </div>
           <div className="flex flex-wrap items-end gap-3">
@@ -280,12 +280,15 @@ export default function PatientMode() {
                   {LAB_ORDER.map(m => (
                     <th key={m} className="pb-1 pr-1 align-bottom font-medium">
                       <div className="text-[11px] leading-tight">{LAB_LABEL[m]}</div>
-                      <select value={units[m]} aria-label={`${LAB_LABEL[m]} units`}
-                        onChange={e => { setUnits(u => ({ ...u, [m]: Number(e.target.value) })); setSource(null); }}
-                        className="mt-0.5 rounded-[3px] border border-[#D6D6D2] bg-white text-[11px] font-normal text-muted max-sm:py-1">
-                        {UNIT_OPTIONS[m].map((u, i) =>
-                          <option key={u.label} value={i}>{u.label}</option>)}
-                      </select>
+                      <span className="relative mt-0.5 inline-block">
+                        <select value={units[m]} aria-label={`${LAB_LABEL[m]} units`}
+                          onChange={e => { setUnits(u => ({ ...u, [m]: Number(e.target.value) })); setSource(null); }}
+                          className="cursor-pointer appearance-none rounded-[3px] border border-[#B9B9B4] bg-white py-px pr-4 pl-1 text-[11.5px] font-normal text-ink hover:border-ink/60 max-sm:py-1 max-sm:pr-5">
+                          {UNIT_OPTIONS[m].map((u, i) =>
+                            <option key={u.label} value={i}>{u.label}</option>)}
+                        </select>
+                        <span aria-hidden className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-[8px] text-ink/70">▼</span>
+                      </span>
                     </th>
                   ))}
                   <th />
@@ -310,7 +313,7 @@ export default function PatientMode() {
                     <td>
                       <button aria-label={`Remove visit ${i + 1}`}
                         onClick={() => { setRows(rs => rs.filter((_, j) => j !== i)); setSource(null); }}
-                        className="px-1 text-muted/70 hover:text-[#A8322B] max-sm:px-3 max-sm:py-2 max-sm:text-base">×</button>
+                        className="px-1 text-[16px] leading-none text-ink/60 hover:text-[#A8322B] max-sm:px-3 max-sm:py-2">×</button>
                     </td>
                   </tr>
                 ))}
@@ -406,8 +409,7 @@ export default function PatientMode() {
                   Red labs pushed this assessment's score up and blue labs pulled
                   it down, measured from a cohort-average patient in units of
                   their spread across the MSK cohort (integrated gradients, as on
-                  the example pages). Click any assessment on the chart to
-                  inspect it.
+                  the example pages).
                 </p>
               </div>
             )}

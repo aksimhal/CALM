@@ -82,6 +82,15 @@ export default function RiskChart({
 
   return (
     <div ref={ref} className="relative w-full select-none">
+      {onSelect && (
+        <p className="mb-2 flex items-start gap-1.5 text-[13.5px] leading-snug text-muted">
+          <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" className="mt-[2px] shrink-0">
+            <circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="7" cy="7" r="2.2" fill="currentColor" />
+          </svg>
+          Click or tap any point on the chart to see that assessment.
+        </p>
+      )}
       <svg width={W} height={H} role="img"
         aria-label="CALM risk trajectory with low, intermediate and high zones">
         {/* zone bands */}
@@ -127,9 +136,14 @@ export default function RiskChart({
         <path d={linePath} fill="none" stroke="#2b2b2b" strokeWidth={1.6} />
         {points.map((p, i) => i <= shown && (
           <circle key={i} cx={x(p.months)} cy={y(p.cal)}
-            r={i === selected ? 6 : 4.2} fill={ZONE_COLOR[p.zone]}
+            r={i === selected || (onSelect && i === hovered) ? 6 : 4.2} fill={ZONE_COLOR[p.zone]}
             stroke="white" strokeWidth={1.2} />
         ))}
+        {/* ring around the selected assessment */}
+        {onSelect && inRange(selected) !== null && (selected as number) <= shown && (
+          <circle cx={x(points[selected as number].months)} cy={y(points[selected as number].cal)}
+            r={10} fill="none" stroke="#1B1B1B" strokeWidth={1.6} />
+        )}
 
         {/* event marker */}
         {event?.progressed && (
@@ -175,8 +189,10 @@ export default function RiskChart({
             width={Math.max(4, x(edges[i][1]) - x(edges[i][0]))}
             height={axisY - mt} fill="transparent"
             style={{ cursor: onSelect ? 'pointer' : 'default' }}
-            onMouseEnter={() => setHover(i)}
-            onMouseLeave={() => setHover(null)}
+            // hover tooltip for a mouse only: on a phone a tap would leave it
+            // stuck over the selected point, and the panel shows the same
+            onPointerEnter={e => { if (e.pointerType === 'mouse') setHover(i); }}
+            onPointerLeave={() => setHover(null)}
             onClick={() => onSelect?.(i)} />
         ))}
       </svg>
